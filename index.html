@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'sha256-t/2sA4UX5+cwwLQJJUFOOZ/8rpQp+QqZy7vZ88mpomc=' 'sha256-7ne031xooisoYh78OEbAR81cRjs1iaVGnW8nVZQY5zE=' 'sha256-FDV824Q6+K9uwxb7UrKDR/XwoUbexy0vuhJi4YsJ7Qg='; style-src 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'unsafe-inline'; style-src-elem 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'sha256-Qe2OSvu5pfNV6FjbQ/oQyqE337A1PnQlbKK1uqJc2n4='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    content="default-src 'self'; script-src 'sha256-t/2sA4UX5+cwwLQJJUFOOZ/8rpQp+QqZy7vZ88mpomc=' 'sha256-7ne031xooisoYh78OEbAR81cRjs1iaVGnW8nVZQY5zE=' 'sha256-FDV824Q6+K9uwxb7UrKDR/XwoUbexy0vuhJi4YsJ7Qg='; style-src 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'unsafe-inline'; style-src-elem 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'sha256-N0WrlCBwW9GJFHVtDRZclErs9OV8uSBwT+SGOsH00ow='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
   />
   <title>Smart Identity Reconciliation Studio (Local-First)</title>
   <style>
@@ -309,7 +309,24 @@
     .gate .login-card #loginBtn { width: 100%; }
     .login-foot { flex: 1 1 100%; text-align: center; color: #fff; font-size: .78rem; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
     @media (max-width: 700px) { header .session { display: none; } .pagebar .pagenote { display: none; } .side button { padding: 10px 12px; } .login-title h1 { font-size: 1.6rem; } }
-  </style>
+      /* world-look */
+    .gate#loginGate { background: radial-gradient(1.5px 1.5px at 20px 30px, #fff 60%, transparent) 0 0/140px 120px, radial-gradient(1px 1px at 90px 80px, #9be7ff 60%, transparent) 0 0/190px 170px, radial-gradient(ellipse at 12% 18%, rgba(124,58,237,.55), transparent 55%), radial-gradient(ellipse at 88% 82%, rgba(13,200,180,.45), transparent 55%), linear-gradient(160deg, #050a1f, #0b1f4a 55%, #06283a); }
+    .login-title h1 { background: linear-gradient(90deg, #fff, #7dd3fc 55%, #5eead4); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+    .login-svg { max-width: 420px; display: block; margin: 0 auto; filter: drop-shadow(0 0 34px rgba(56,189,248,.45)); }
+    .gate .login-card { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+    .gate .login-card input { background: rgba(255,255,255,.95); color: #0f172a; border: 2px solid transparent; border-radius: 10px; }
+    .gate .login-card input:focus { border-color: #5eead4; box-shadow: 0 0 0 3px rgba(94,234,212,.3); outline: none; }
+    .gate .login-card #loginBtn { background: linear-gradient(90deg, #2563eb, #0d9488); border: 0; border-radius: 999px; color: #fff; font-weight: 800; letter-spacing: 1px; box-shadow: 0 8px 24px rgba(37,99,235,.45); }
+    .gate .login-card input { min-height: 44px; }
+    .gate .pw-note { flex: 1 1 100%; margin: 0; text-align: center; color: #e6f3ff; font-size: .85rem; }
+    @media (max-width: 700px) { .login-svg { max-width: 230px; } }
+    /* globe-top */
+    .gate#loginGate { flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 20px; }
+    .gate#loginGate > * { flex: 0 0 auto; width: 100%; }
+    .gate#loginGate .login-art { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .gate#loginGate .login-svg { order: -1; width: 100%; max-width: 260px; }
+    .gate#loginGate .login-card { max-width: 360px; max-height: none; }
+</style>
 <style id="theme-patch">
 .grid-2>*,.grid-3>*{min-width:0}
 .shell main select,.shell main input:not([type=checkbox]):not([type=radio]):not([type=file]){max-width:100%;min-width:0}
@@ -332,11 +349,14 @@ html[data-theme=dark] .tokens{color:#93c5fd}
   <div id="loginGate" class="gate">
     <div class="login-art">
       <div class="login-title"><h1>Smart Identity<br>Reconciliation Studio</h1><p>A Reconciliation &amp; Matching System</p></div>
-      <svg class="login-svg" viewBox="0 0 560 300" role="img" aria-label="Two files matched">
-        <g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-dasharray="9 8"><path d="M170 150 C 215 150 215 150 250 150"/><path d="M390 150 C 345 150 345 150 310 150"/><path d="M95 62 C 160 10 400 10 465 62"/><path d="M95 238 C 160 290 400 290 465 238"/></g>
-        <g><rect x="30" y="70" width="130" height="160" rx="10" fill="#fff"/><rect x="46" y="88" width="98" height="12" rx="3" fill="#2f86cf"/><g fill="#b9d6ee"><rect x="46" y="112" width="98" height="8" rx="3"/><rect x="46" y="128" width="80" height="8" rx="3"/><rect x="46" y="144" width="98" height="8" rx="3"/><rect x="46" y="160" width="64" height="8" rx="3"/><rect x="46" y="176" width="98" height="8" rx="3"/><rect x="46" y="192" width="72" height="8" rx="3"/></g><text x="95" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1b66ad" font-family="sans-serif">A</text></g>
-        <g><rect x="400" y="70" width="130" height="160" rx="10" fill="#fff"/><rect x="416" y="88" width="98" height="12" rx="3" fill="#2f86cf"/><g fill="#b9d6ee"><rect x="416" y="112" width="98" height="8" rx="3"/><rect x="416" y="128" width="80" height="8" rx="3"/><rect x="416" y="144" width="98" height="8" rx="3"/><rect x="416" y="160" width="64" height="8" rx="3"/><rect x="416" y="176" width="98" height="8" rx="3"/><rect x="416" y="192" width="72" height="8" rx="3"/></g><text x="465" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1b66ad" font-family="sans-serif">B</text></g>
-        <circle cx="280" cy="150" r="52" fill="#f6c343" stroke="#fff" stroke-width="6"/><path d="M256 152 l17 18 l33 -38" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg class="login-svg" viewBox="0 0 400 320" role="img" aria-label="World globe">
+        <defs><radialGradient id="sea" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#60d5ff"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#0b1b52"/></radialGradient><clipPath id="ball"><circle cx="200" cy="160" r="112"/></clipPath></defs>
+        <circle cx="200" cy="160" r="112" fill="url(#sea)"/>
+        <g clip-path="url(#ball)" fill="#34d399" opacity=".9"><path d="M118 92q30-32 70-24l8 22-24 10-4 24-28 8-10-18-20-4z"/><path d="M180 150q28-10 46 8l20 4-6 30-24 20-8 34-16-8-2-34-18-24z"/><path d="M236 80q34-6 62 26l14 40-26 8-18-22-22-2-6-20-18-10z"/><path d="M96 180l26 6 14 24-6 30-24-22z"/></g>
+        <g fill="none" stroke="#fff" stroke-opacity=".28"><ellipse cx="200" cy="160" rx="55" ry="112"/><ellipse cx="200" cy="160" rx="112" ry="42"/><path d="M200 48v224M88 160h224"/></g>
+        <g fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="6 7"><ellipse cx="200" cy="160" rx="178" ry="62" transform="rotate(-18 200 160)"/><animate attributeName="stroke-dashoffset" from="52" to="0" dur="2s" repeatCount="indefinite"/></g>
+        <g fill="#fde68a"><circle cx="31" cy="215" r="7"/><circle cx="369" cy="105" r="7"/></g>
+        <circle cx="290" cy="240" r="30" fill="#f6c343" stroke="#fff" stroke-width="4"/><path d="M276 240l10 11 19-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
     </div>
     <div class="card login-card">
