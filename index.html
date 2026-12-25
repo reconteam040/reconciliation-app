@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'sha256-t/2sA4UX5+cwwLQJJUFOOZ/8rpQp+QqZy7vZ88mpomc=' 'sha256-7ne031xooisoYh78OEbAR81cRjs1iaVGnW8nVZQY5zE=' 'sha256-FDV824Q6+K9uwxb7UrKDR/XwoUbexy0vuhJi4YsJ7Qg='; style-src 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'unsafe-inline'; style-src-elem 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'sha256-N0WrlCBwW9GJFHVtDRZclErs9OV8uSBwT+SGOsH00ow='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    content="default-src 'self'; script-src 'sha256-t/2sA4UX5+cwwLQJJUFOOZ/8rpQp+QqZy7vZ88mpomc=' 'sha256-7ne031xooisoYh78OEbAR81cRjs1iaVGnW8nVZQY5zE=' 'sha256-FDV824Q6+K9uwxb7UrKDR/XwoUbexy0vuhJi4YsJ7Qg='; style-src 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'unsafe-inline'; style-src-elem 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'sha256-1uFkmNt2fRgVpWbdeYxreesfQipNJYciNz9taPCbfaw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
   />
   <title>Smart Identity Reconciliation Studio (Local-First)</title>
   <style>
@@ -326,6 +326,12 @@
     .gate#loginGate .login-art { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .gate#loginGate .login-svg { order: -1; width: 100%; max-width: 260px; }
     .gate#loginGate .login-card { max-width: 360px; max-height: none; }
+    /* side-formulas: wide screens only */
+    @media (min-width: 960px) {
+      .gate#loginGate::before, .gate#loginGate::after { position: absolute; top: 50%; transform: translateY(-50%); width: min(300px, calc(50% - 230px)); box-sizing: border-box; padding: 22px; white-space: pre-wrap; font-size: 1rem; font-weight: 800; line-height: 1.6; color: #e0f2fe; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 18px; }
+      .gate#loginGate::before { left: 32px; content: "BANK RECONCILIATION\A\A Adjusted Bank =\A Statement Balance\A + Deposits in Transit\A − Outstanding Cheques\A ± Bank Errors\A\A Adjusted Book =\A Book Balance\A + Bank Credits\A − Bank Charges\A ± Book Errors\A\A ✓ Adjusted Bank = Adjusted Book"; }
+      .gate#loginGate::after { right: 32px; content: "MATCHING FORMULAS\A\A Difference =\A Total A − Total B\A\A Match Rate =\A Matched ÷ Total × 100%\A\A Unmatched =\A Total − Matched\A\A Closing Balance =\A Opening + Receipts − Payments\A\A ✓ Reference  ✓ Amount  ✓ Date"; }
+    }
 </style>
 <style id="theme-patch">
 .grid-2>*,.grid-3>*{min-width:0}
