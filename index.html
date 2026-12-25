@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'sha256-t/2sA4UX5+cwwLQJJUFOOZ/8rpQp+QqZy7vZ88mpomc=' 'sha256-7ne031xooisoYh78OEbAR81cRjs1iaVGnW8nVZQY5zE=' 'sha256-FDV824Q6+K9uwxb7UrKDR/XwoUbexy0vuhJi4YsJ7Qg='; style-src 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'unsafe-inline'; style-src-elem 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'sha256-T6qU6GwiM7gj8QY3OwyFyFK0w7ZLRrek+C65l/QCqpI='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    content="default-src 'self'; script-src 'sha256-t/2sA4UX5+cwwLQJJUFOOZ/8rpQp+QqZy7vZ88mpomc=' 'sha256-7ne031xooisoYh78OEbAR81cRjs1iaVGnW8nVZQY5zE=' 'sha256-FDV824Q6+K9uwxb7UrKDR/XwoUbexy0vuhJi4YsJ7Qg='; style-src 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'unsafe-inline'; style-src-elem 'sha256-sFs0KeJUHwB0D6YIXUaQcteOQPPq+wkaCWe2T6or77I=' 'self' 'sha256-wpRGCtSnr2fLLDY2X+8y/5V7PivWeisvss9UjSQ3R24='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
   />
   <title>Smart Identity Reconciliation Studio (Local-First)</title>
   <style>
@@ -345,6 +345,16 @@
     .gate#loginGate .login-title h1 { background: none; color: #ffffff; }
     .gate#loginGate .login-card #loginBtn { background: linear-gradient(90deg, #f59e0b, #d97706); box-shadow: 0 8px 24px rgba(0,0,0,.4); }
     /* end-color */
+    /* align-card: formulas sit level with the middle of the sign-in box */
+    @media (min-width: 960px) {
+      .gate#loginGate { display: grid; grid-template-columns: 1fr 360px 1fr; column-gap: 32px; align-content: safe center; justify-items: center; }
+      .gate#loginGate > * { grid-column: 1 / -1; }
+      .gate#loginGate .login-art { grid-row: 1; }
+      .gate#loginGate .login-card { grid-row: 2; grid-column: 2; margin-top: 26px; }
+      .gate#loginGate::before, .gate#loginGate::after { position: static; transform: none; grid-row: 2; align-self: center; width: 100%; max-width: 300px; text-align: center; }
+      .gate#loginGate::before { grid-column: 1; justify-self: end; }
+      .gate#loginGate::after { grid-column: 3; justify-self: start; }
+    }
 </style>
 <style id="theme-patch">
 .grid-2>*,.grid-3>*{min-width:0}
